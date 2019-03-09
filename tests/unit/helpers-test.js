@@ -2,6 +2,7 @@ import { module, test } from 'qunit';
 import { currencyFormat } from 'dnd-treasure-generator/helpers/currency-format';
 import { numberToWord } from 'dnd-treasure-generator/helpers/number-to-word';
 import { rollFormat } from 'dnd-treasure-generator/helpers/roll-format';
+import { textFormat } from 'dnd-treasure-generator/helpers/text-format';
 import { textRewardFormat } from 'dnd-treasure-generator/helpers/text-reward-format';
 import { formatDate } from 'dnd-treasure-generator/helpers/format-date';
 
@@ -27,6 +28,14 @@ module('Unit | Helpers', function () {
     assert.strictEqual(textRewardFormat(1, 'Azurite'), 'Azurite');
     assert.strictEqual(textRewardFormat(3, 'Azurite'), 'Azurites');
     assert.strictEqual(textRewardFormat(2, 'Ruby'), 'Rubies');
+  });
+
+  test('textFormat formats strings as capitalize, lower, upper, or unchanged', function (assert) {
+    assert.strictEqual(textFormat('dWaRf', 'capitalize'), 'Dwarf');
+    assert.strictEqual(textFormat('ELF', 'lower'), 'elf');
+    assert.strictEqual(textFormat('gnome', 'upper'), 'GNOME');
+    assert.strictEqual(textFormat('Half-Elf'), 'Half-Elf');
+    assert.strictEqual(textFormat('', 'capitalize'), '');
   });
 
   test('formatDate formats ISO dates cleanly', function (assert) {

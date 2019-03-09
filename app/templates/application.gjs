@@ -81,6 +81,13 @@ export default class ApplicationTemplate extends Component {
               🗺️ Dungeon Map
             </LinkTo>
             <LinkTo
+              @route="main.npc-generator"
+              class="nav-link"
+              data-test-app-nav-link="npc-generator"
+            >
+              🎭 Make an NPC
+            </LinkTo>
+            <LinkTo
               @route="main.reference.coin-conversions"
               class="nav-link"
               data-test-app-nav-link="reference"

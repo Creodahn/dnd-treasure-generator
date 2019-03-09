@@ -14,6 +14,7 @@ Router.map(function () {
       this.route('hoard');
     });
     this.route('dungeon');
+    this.route('npc-generator');
     this.route('reference', function () {
       this.route('coin-conversions');
     });

@@ -1,10 +1,6 @@
-import { helper } from '@ember/component/helper';
-
-export function currencyFormat(params) {
-  const coinType = params[1],
-    total = params[0];
-
-  return `${total} ${coinType}`;
+export function currencyFormat(total, coinType) {
+  const formatted = typeof total === 'number' ? total.toLocaleString('en-US') : total;
+  return `${formatted} ${coinType}`;
 }
 
-export default helper(currencyFormat);
+export default currencyFormat;

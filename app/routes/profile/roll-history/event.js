@@ -1,8 +1,9 @@
-import classic from 'ember-classic-decorator';
 import Route from '@ember/routing/route';
+import { service } from '@ember/service';
 
-@classic
-export default class EventRoute extends Route {
+export default class RollHistoryEventRoute extends Route {
+  @service store;
+
   model(params) {
     return this.store.findRecord('dice-roll-event', params.id);
   }

@@ -1,5 +1,10 @@
-import classic from 'ember-classic-decorator';
 import Route from '@ember/routing/route';
+import { service } from '@ember/service';
 
-@classic
-export default class IndexRoute extends Route {}
+export default class ProfileIndexRoute extends Route {
+  @service currentUser;
+
+  model() {
+    return this.currentUser.load();
+  }
+}

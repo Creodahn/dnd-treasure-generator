@@ -1,7 +1,15 @@
-// eslint-disable-next-line ember/no-mixins
-import AuthenticatedRouteMixin from 'ember-simple-auth/mixins/authenticated-route-mixin';
-import classic from 'ember-classic-decorator';
 import Route from '@ember/routing/route';
+import { service } from '@ember/service';
 
-@classic
-export default class ProfileRoute extends Route.extend(AuthenticatedRouteMixin) {}
+export default class ProfileRoute extends Route {
+  @service currentUser;
+  @service session;
+
+  beforeModel(transition) {
+    this.session.requireAuthentication(transition, 'login');
+  }
+
+  model() {
+    return this.currentUser.load({ force: true });
+  }
+}

@@ -1,18 +1,13 @@
-import { helper } from '@ember/component/helper';
-import Inflector from 'ember-inflector';
-
-export function textRewardFormat(params) {
-  const count = params[0],
-    text = params[1];
-  let output = '';
-
-  if(count === 1) {
-    output = text;
-  } else {
-    output = Inflector.inflector.pluralize(text);
+export function textRewardFormat(count, text) {
+  if (!text) return '';
+  if (count === 1) return text;
+  if (text.endsWith('s') || text.endsWith('x') || text.endsWith('ch') || text.endsWith('sh')) {
+    return `${text}es`;
   }
-
-  return output;
+  if (/[^aeiou]y$/i.test(text)) {
+    return `${text.slice(0, -1)}ies`;
+  }
+  return `${text}s`;
 }
 
-export default helper(textRewardFormat);
+export default textRewardFormat;

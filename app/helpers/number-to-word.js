@@ -1,164 +1,75 @@
-import { helper } from '@ember/component/helper';
-import Object from '@ember/object';
+const WORDS = new Map([
+  [1, 'one'],
+  [2, 'two'],
+  [3, 'three'],
+  [4, 'four'],
+  [5, 'five'],
+  [6, 'six'],
+  [7, 'seven'],
+  [8, 'eight'],
+  [9, 'nine'],
+  [10, 'ten'],
+  [11, 'eleven'],
+  [12, 'twelve'],
+  [13, 'thirteen'],
+  [14, 'fourteen'],
+  [15, 'fifteen'],
+  [16, 'sixteen'],
+  [17, 'seventeen'],
+  [18, 'eighteen'],
+  [19, 'nineteen'],
+  [20, 'twenty'],
+  [30, 'thirty'],
+  [40, 'forty'],
+  [50, 'fifty'],
+  [60, 'sixty'],
+  [70, 'seventy'],
+  [80, 'eighty'],
+  [90, 'ninety'],
+]);
 
-const conversions = [
-  Object.create({
-    number: 1,
-    word: 'one'
-  }),
-  Object.create({
-    number: 2,
-    word: 'two'
-  }),
-  Object.create({
-    number: 3,
-    word: 'three'
-  }),
-  Object.create({
-    number: 4,
-    word: 'four'
-  }),
-  Object.create({
-    number: 5,
-    word: 'five'
-  }),
-  Object.create({
-    number: 6,
-    word: 'six'
-  }),
-  Object.create({
-    number: 7,
-    word: 'seven'
-  }),
-  Object.create({
-    number: 8,
-    word: 'eight'
-  }),
-  Object.create({
-    number: 9,
-    word: 'nine'
-  }),
-  Object.create({
-    number: 10,
-    word: 'ten'
-  }),
-  Object.create({
-    number: 11,
-    word: 'eleven'
-  }),
-  Object.create({
-    number: 12,
-    word: 'twelve'
-  }),
-  Object.create({
-    number: 13,
-    word: 'thirteen'
-  }),
-  Object.create({
-    number: 14,
-    word: 'fourteen'
-  }),
-  Object.create({
-    number: 15,
-    word: 'fifteen'
-  }),
-  Object.create({
-    number: 16,
-    word: 'sixteen'
-  }),
-  Object.create({
-    number: 17,
-    word: 'seventeen'
-  }),
-  Object.create({
-    number: 18,
-    word: 'eighteen'
-  }),
-  Object.create({
-    number: 19,
-    word: 'nineteen'
-  }),
-  Object.create({
-    number: 20,
-    word: 'twenty'
-  }),
-  Object.create({
-    number: 30,
-    word: 'thirty'
-  }),
-  Object.create({
-    number: 40,
-    word: 'forty'
-  }),
-  Object.create({
-    number: 50,
-    word: 'fifty'
-  }),
-  Object.create({
-    number: 60,
-    word: 'sixty'
-  }),
-  Object.create({
-    number: 70,
-    word: 'seventy'
-  }),
-  Object.create({
-    number: 80,
-    word: 'eighty'
-  }),
-  Object.create({
-    number: 90,
-    word: 'ninety'
-  })
-];
-
-function parseThreeDigits(originalNumber) {
-  const numberArray = originalNumber.reverse(),
-    results = [];
-  let teens = null;
-
-  while(numberArray.length < 3) {
-    numberArray.push('0');
+function parseThreeDigits(digits) {
+  const padded = digits.slice();
+  while (padded.length < 3) {
+    padded.unshift('0');
   }
 
-  teens = parseInt(numberArray.reverse().slice(1).join(''));
+  const results = [];
+  const hundreds = Number.parseInt(padded[0], 10);
+  const remainder = Number.parseInt(padded.slice(1).join(''), 10);
 
-  if(numberArray[0] !== '0') {
-    results.push(`${conversions.findBy('number', parseInt(numberArray[0])).word} hundred`);
+  if (hundreds > 0) {
+    results.push(`${WORDS.get(hundreds)} hundred`);
   }
 
-  if(teens > 0 && teens < 21) {
-    results.push(conversions.findBy('number', teens).word);
-  } else if(teens > 20) {
-    const ones = parseInt(teens.toString()[1]), 
-      tens = parseInt(teens.toString()[0]) * 10;
-    
-    if(tens > 0) {
-      results.push(conversions.findBy('number', tens).word);
-    }
-    
-    if(ones > 0) {
-      results.push(conversions.findBy('number', ones).word);
-    }
+  if (remainder > 0 && remainder <= 20) {
+    results.push(WORDS.get(remainder));
+  } else if (remainder > 20) {
+    const tens = Math.floor(remainder / 10) * 10;
+    const ones = remainder % 10;
+    if (tens > 0) results.push(WORDS.get(tens));
+    if (ones > 0) results.push(WORDS.get(ones));
   }
 
   return results.join(' ');
 }
 
-export function numberToWord(params) {
-  const modifiers = ['', 'thousand', 'million', 'billion'],
-    originalNumber = params[0].toString().split('').reverse(),
-    result = modifiers.map((modifier, index) => {
-      const increment = 3 * index,
-        end = 3 + increment,
-        start = 0 + increment,
-        slicedNumber = originalNumber.slice(start, end),
-        result = parseThreeDigits(slicedNumber.reverse());
+export function numberToWord(num) {
+  if (num === 0) return 'zero';
+  const modifiers = ['', 'thousand', 'million', 'billion'];
+  const chars = String(Math.round(Number(num))).split('').reverse();
+  const parts = [];
 
-      return `${result}${result.length > 0 ? ` ${modifier}` : ''}`;
-    });
+  for (let index = 0; index < modifiers.length; index += 1) {
+    const slice = chars.slice(index * 3, index * 3 + 3).reverse();
+    if (!slice.length) continue;
+    const chunk = parseThreeDigits(slice);
+    if (chunk) {
+      parts.push(modifiers[index] ? `${chunk} ${modifiers[index]}` : chunk);
+    }
+  }
 
-  return result.reverse().join(' ');
+  return parts.reverse().join(' ').trim();
 }
 
-export default helper(numberToWord);
+export default numberToWord;

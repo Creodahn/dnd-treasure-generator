@@ -1,33 +1,30 @@
-import classic from 'ember-classic-decorator';
-import { computed } from '@ember/object';
-import Service, { inject as service } from '@ember/service';
+import Service, { service } from '@ember/service';
+import { tracked } from '@glimmer/tracking';
 
-@classic
 export default class CurrentUserService extends Service {
-  @service
-  session;
+  @service session;
+  @service store;
 
-  @service
-  store;
+  @tracked profile = null;
 
-  @computed('_profile')
-  get profile() {
-    return this._profile;
+  async load({ force = false } = {}) {
+    if (!this.session.isAuthenticated) {
+      this.profile = null;
+      return null;
+    }
+    if (this.profile && !force) {
+      return this.profile;
+    }
+
+    const email = this.session.data?.login;
+    if (!email) return null;
+
+    const results = await this.store.query('profile', { filter: { email } });
+    this.profile = results[0] ?? null;
+    return this.profile;
   }
 
-  load() {
-    if(this.session.isAuthenticated && !this._profile) {
-      return this.store.query('profile', { filter: { email: this.session.data.login } }).then((result) => {
-        const first = result.firstObject;
-
-        this.set('_profile', first);
-
-        return first;
-      });
-    } else {
-      return new Promise((resolve) => {
-        resolve(this.profile);
-      });
-    }
+  clear() {
+    this.profile = null;
   }
 }

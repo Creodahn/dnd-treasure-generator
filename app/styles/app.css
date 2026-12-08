@@ -1462,3 +1462,223 @@ body {
   font-size: 0.74rem;
   color: var(--color-text-secondary);
 }
+
+/* ── NPC Generator ──────────────────────────────────────────── */
+.npc-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.npc-name-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.npc-name-row > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+.npc-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-surface-border);
+}
+
+.npc-sheet-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.npc-sheet-name {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+}
+
+.npc-sheet-tagline {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-text-secondary);
+}
+
+.npc-sheet-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.npc-combat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 10px;
+}
+
+.npc-abilities-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .npc-abilities-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.npc-ability-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 6px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--color-surface-border);
+  text-align: center;
+}
+
+.npc-ability-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.npc-ability-mod {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-accent);
+  line-height: 1.2;
+}
+
+.npc-ability-score {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.npc-ability-bonus {
+  font-size: 0.66rem;
+  color: var(--color-text-secondary);
+}
+
+.npc-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.npc-detail-grid > * {
+  min-width: 0;
+}
+
+.npc-tag-section {
+  gap: 8px;
+}
+
+.npc-badge-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.npc-badge-list [data-ui='badge'] {
+  white-space: normal;
+  line-height: 1.3;
+}
+
+.npc-depth-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.npc-hook-box {
+  background: var(--accent-tint);
+  border-color: var(--color-accent-border);
+}
+
+.npc-roster-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 10px;
+}
+
+.npc-roster-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--color-surface-border);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.npc-roster-card:hover {
+  background: var(--bg-hover);
+  border-color: var(--color-accent-border);
+}
+
+.npc-roster-card.is-active {
+  background: var(--accent-tint);
+  border-color: var(--color-accent);
+}
+
+.npc-roster-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.npc-roster-name {
+  font-size: 0.9rem;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.npc-roster-meta {
+  font-size: 0.76rem;
+  color: var(--color-text-secondary);
+}
+
+.npc-roster-remove {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.npc-roster-remove:hover {
+  background: var(--color-error, #ef4444);
+  color: #ffffff;
+}

@@ -75,6 +75,7 @@ export function makeServer({ environment = 'development', seed = true } = {}) {
       coin: Model,
       die: Model,
       gemstone: Model,
+      race: Model,
       magicItem: Model.extend({
         die: belongsTo('die'),
         parent: belongsTo('magicItem', { inverse: 'children' }),
@@ -181,6 +182,26 @@ export function makeServer({ environment = 'development', seed = true } = {}) {
           name: g.name,
           description: g.description,
           value: g.value,
+        })),
+      }));
+
+      this.get('/races', (schema) => ({
+        data: schema.all('race').models.map((r) => ({
+          id: r.id,
+          name: r.name,
+          strength: r.strength ?? 0,
+          dexterity: r.dexterity ?? 0,
+          constitution: r.constitution ?? 0,
+          intelligence: r.intelligence ?? 0,
+          wisdom: r.wisdom ?? 0,
+          charisma: r.charisma ?? 0,
+          speed: r.speed ?? 30,
+          size: r.size ?? 'Medium',
+          shortDescription: r.shortDescription ?? '',
+          raceNameDescription: r.raceNameDescription ?? '',
+          names: r.names ?? [],
+          traits: r.traits ?? [],
+          sourceBook: r.sourceBook ?? 'SRD 5.1',
         })),
       }));
 

@@ -88,6 +88,20 @@ export default class HomeTemplate extends Component {
         </LinkTo>
 
         <LinkTo
+          @route="main.npc-generator"
+          class="feature-card-link"
+          data-test-home-link="npc-generator"
+        >
+          <Card
+            @variant="panel"
+            @interactive={{true}}
+            @icon="🎭"
+            @title="NPC Generator"
+            @subtitle="Build non-player characters starting from D&D 5e races, traits, ability bonuses, and naming guides."
+          />
+        </LinkTo>
+
+        <LinkTo
           @route="main.reference.coin-conversions"
           class="feature-card-link"
           data-test-home-link="reference"

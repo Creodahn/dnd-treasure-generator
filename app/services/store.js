@@ -9,6 +9,7 @@ const COLLECTION_PATHS = {
   gemstone: '/api/gemstones',
   'magic-item': '/api/magic-items',
   profile: '/api/profiles',
+  race: '/api/races',
   'treasure-rule-set': '/api/treasure-rule-sets',
   user: '/api/users',
 };

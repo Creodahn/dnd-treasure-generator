@@ -24,8 +24,8 @@
     "edition": "octane"
   },
   "dependencies": {
-    "@creodahn/core-ui-tokens": "^0.9.0",
-    "@creodahn/ember-core-ui": "^0.9.0",
+    "@creodahn/core-ui-tokens": "^0.9.1",
+    "@creodahn/ember-core-ui": "^0.9.1",
     "miragejs": "^0.1.48"
   },
   "devDependencies": {

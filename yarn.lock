@@ -872,17 +872,17 @@
     exec-sh "^0.3.2"
     minimist "^1.2.0"
 
-"@creodahn/core-ui-tokens@^0.9.0":
-  version "0.9.0"
-  resolved "https://npm.pkg.github.com/download/@creodahn/core-ui-tokens/0.9.0/0faefb0ae014f685b51bb0cc6d7e4c81a884e3b6#0faefb0ae014f685b51bb0cc6d7e4c81a884e3b6"
-  integrity sha512-wGcrzInZO3H59a4RQxSfLQokm1NU1nYFZPUVlHavt0ClBOGvOb2rZg/PsCjBkRCqEacSAS40b6Em7+NtecANHQ==
+"@creodahn/core-ui-tokens@^0.9.1":
+  version "0.9.1"
+  resolved "https://npm.pkg.github.com/download/@creodahn/core-ui-tokens/0.9.1/f9025554f97e66d4918fd586cfa29986fb702fa8#f9025554f97e66d4918fd586cfa29986fb702fa8"
+  integrity sha512-VIZQITHycG2evcfvwqox4tjBBGq1w2g12XTMjKmKJt5yAbfEgjM3yztKW5m5T4L2/xmhuMYP3KP+fty42T3Usg==
 
-"@creodahn/ember-core-ui@^0.9.0":
-  version "0.9.0"
-  resolved "https://npm.pkg.github.com/download/@creodahn/ember-core-ui/0.9.0/25eb743aa1a7c18b5a0122c6f824aaf04f09655b#25eb743aa1a7c18b5a0122c6f824aaf04f09655b"
-  integrity sha512-+svjlkKPROKOHSviFw/nSwxr9rzWizW65IJlp6pzv74puXlELBYm0JKxtPyfsQXswZdPlc2RswrP/JZWGPWwDQ==
+"@creodahn/ember-core-ui@^0.9.1":
+  version "0.9.1"
+  resolved "https://npm.pkg.github.com/download/@creodahn/ember-core-ui/0.9.1/01be24e63c809449de431f7e2e0c1c9b5d19dc29#01be24e63c809449de431f7e2e0c1c9b5d19dc29"
+  integrity sha512-jnL8wHPsNftUk3Aa3ADaCs5yvmgWi6fHexLGzMos1UXXo+NWvAcd2Ykj8mqpJlbWWtwG00oKlr6VctfScYPE1A==
   dependencies:
-    "@creodahn/core-ui-tokens" "^0.9.0"
+    "@creodahn/core-ui-tokens" "^0.9.1"
     "@embroider/addon-shim" "^1.8.9"
     decorator-transforms "^2.4.0"
     ember-element-helper "^0.8.8"

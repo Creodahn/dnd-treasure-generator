@@ -458,7 +458,12 @@ export function seedDatabase(server) {
       sourceBook: 'SRD 5.1',
       shortDescription: 'Bold, hardy mountain folk skilled in stonecraft, metallurgy, and enduring battle.',
       raceNameDescription: 'A dwarf\'s name is granted by a clan elder in accordance with ancient clan traditions.',
-      names: ['Adrik', 'Amber', 'Baern', 'Darrak', 'Eberk', 'Helja', 'Kathra', 'Torbera', 'Ulfgar', 'Vistra'],
+      names: {
+        male: ['Adrik', 'Baern', 'Brottor', 'Darrak', 'Eberk', 'Fargrim', 'Harbek', 'Orsik', 'Thorin', 'Ulfgar'],
+        female: ['Amber', 'Artin', 'Audhild', 'Diesa', 'Eldeth', 'Gunnloda', 'Helja', 'Kathra', 'Torbera', 'Vistra'],
+        nonbinary: ['Barendd', 'Dagnal', 'Flint', 'Kildrak', 'Mardred', 'Rurik', 'Sannl', 'Tordek', 'Travok', 'Vondal'],
+        surnames: ['Balderk', 'Battlehammer', 'Brawnanvil', 'Dankil', 'Fireforge', 'Frostbeard', 'Gorunn', 'Ironfist', 'Loderr', 'Torunn'],
+      },
       traits: ['Darkvision (60 ft.)', 'Dwarven Resilience', 'Dwarven Combat Training', 'Stonecunning'],
     },
     {
@@ -474,7 +479,12 @@ export function seedDatabase(server) {
       sourceBook: 'SRD 5.1',
       shortDescription: 'Magical, long-lived people of otherworldly grace who dwell in places of ethereal beauty.',
       raceNameDescription: 'Elves claim an adult name upon reaching maturity after roughly a century of life.',
-      names: ['Adran', 'Althaea', 'Aramil', 'Caelynn', 'Erevan', 'Keyleth', 'Lia', 'Quarion', 'Sariel', 'Varis'],
+      names: {
+        male: ['Adran', 'Aramil', 'Berrian', 'Carric', 'Erevan', 'Galinndan', 'Heian', 'Quarion', 'Theren', 'Varis'],
+        female: ['Althaea', 'Anastrianna', 'Caelynn', 'Drusilia', 'Ielenia', 'Keyleth', 'Lia', 'Meriele', 'Sariel', 'Valanthe'],
+        nonbinary: ['Aelar', 'Bryn', 'Caelum', 'Faelar', 'Laucian', 'Naivara', 'Quelenna', 'Rael', 'Soveliss', 'Sylvar'],
+        surnames: ['Amakiir', 'Amastacia', 'Galanodel', 'Holimion', 'Ilphelkiir', 'Liadon', 'Meliamne', 'Naïlo', 'Siannodel', 'Xiloscient'],
+      },
       traits: ['Darkvision (60 ft.)', 'Keen Senses', 'Fey Ancestry', 'Trance'],
     },
     {
@@ -490,7 +500,12 @@ export function seedDatabase(server) {
       sourceBook: 'SRD 5.1',
       shortDescription: 'Small, nimble, and practical folk drawn to hearth, community, and unexpected adventure.',
       raceNameDescription: 'A halfling carries a given name, a family name, and often an affectionate nickname.',
-      names: ['Alton', 'Bree', 'Cade', 'Corrin', 'Lavinia', 'Merric', 'Milo', 'Rosie', 'Seraphina', 'Wellby'],
+      names: {
+        male: ['Alton', 'Ander', 'Cade', 'Corrin', 'Eldon', 'Errich', 'Garret', 'Merric', 'Milo', 'Wellby'],
+        female: ['Andry', 'Bree', 'Callie', 'Euphemia', 'Jillian', 'Kithri', 'Lavinia', 'Nedda', 'Rosie', 'Seraphina'],
+        nonbinary: ['Bram', 'Clover', 'Finnan', 'Lyle', 'Pip', 'Reed', 'Sorrel', 'Tansy', 'Verna', 'Wren'],
+        surnames: ['Brushgather', 'Goodbarrel', 'Greenbottle', 'High-Hill', 'Hilltopple', 'Leagallow', 'Tealeaf', 'Thorngage', 'Tosscobble', 'Underbough'],
+      },
       traits: ['Lucky', 'Brave', 'Halfling Nimbleness'],
     },
     {
@@ -506,7 +521,12 @@ export function seedDatabase(server) {
       sourceBook: 'SRD 5.1',
       shortDescription: 'Ambitious, adaptable, and widely varied across every realm and frontier.',
       raceNameDescription: 'Human naming conventions vary widely across kingdoms, regions, and cultures.',
-      names: ['Alden', 'Brenna', 'Caspian', 'Elena', 'Garrick', 'Isolde', 'Maren', 'Rowan', 'Soren', 'Talia'],
+      names: {
+        male: ['Alden', 'Bram', 'Caspian', 'Cedric', 'Darian', 'Garrick', 'Lucian', 'Marcus', 'Soren', 'Tobias'],
+        female: ['Brenna', 'Clara', 'Elena', 'Freya', 'Isolde', 'Linnea', 'Maren', 'Nadia', 'Sera', 'Talia'],
+        nonbinary: ['Avery', 'Corin', 'Ellis', 'Hollis', 'Morgan', 'Quinn', 'Robin', 'Rowan', 'Sage', 'Tamsin'],
+        surnames: ['Ashford', 'Blackwood', 'Calder', 'Dunmore', 'Fairchild', 'Hawthorne', 'Mercer', 'Sterling', 'Vance', 'Whitmore'],
+      },
       traits: ['Versatile (+1 to all abilities)', 'Extra Language'],
     },
     {
@@ -522,7 +542,12 @@ export function seedDatabase(server) {
       sourceBook: 'SRD 5.1',
       shortDescription: 'Proud draconic kin bound to clan honor and gifted with elemental breath.',
       raceNameDescription: 'Dragonborn place their clan name first as a mark of honor, followed by a personal name.',
-      names: ['Arjhan', 'Akra', 'Balasar', 'Biri', 'Donaar', 'Kava', 'Medrash', 'Mishann', 'Rhogar', 'Sora'],
+      names: {
+        male: ['Arjhan', 'Balasar', 'Bharash', 'Donaar', 'Ghesh', 'Heskan', 'Kriv', 'Medrash', 'Rhogar', 'Torinn'],
+        female: ['Akra', 'Biri', 'Daar', 'Farideh', 'Harann', 'Kava', 'Korinn', 'Mishann', 'Nala', 'Sora'],
+        nonbinary: ['Cinder', 'Drax', 'Ember', 'Jheri', 'Mehen', 'Nadarr', 'Pandjed', 'Raiann', 'Shedinn', 'Verthis'],
+        surnames: ['Clethtinthiallor', 'Daardendrian', 'Delmirev', 'Drachedandion', 'Fenkenkabradon', 'Kepeshkmolik', 'Kerrhylon', 'Kimbatuul', 'Myastan', 'Turnuroth'],
+      },
       traits: ['Draconic Ancestry', 'Breath Weapon', 'Damage Resistance'],
     },
     {
@@ -538,7 +563,12 @@ export function seedDatabase(server) {
       sourceBook: 'SRD 5.1',
       shortDescription: 'Inventive, curious folk brimming with energy for tinkering, illusion, and scholarship.',
       raceNameDescription: 'Gnomes love names and frequently collect nicknames from every friend and guild.',
-      names: ['Alston', 'Bimpnottin', 'Boddynock', 'Ellywick', 'Fonkin', 'Nissa', 'Oda', 'Sindri', 'Wrenn', 'Zook'],
+      names: {
+        male: ['Alston', 'Alvyn', 'Boddynock', 'Brocc', 'Dimble', 'Fonkin', 'Gimble', 'Seebo', 'Sindri', 'Zook'],
+        female: ['Bimpnottin', 'Breena', 'Caramip', 'Donella', 'Ellyjobell', 'Ellywick', 'Lilli', 'Nissa', 'Oda', 'Waywocket'],
+        nonbinary: ['Brix', 'Cobble', 'Fidget', 'Glim', 'Kellen', 'Nyx', 'Orla', 'Quirk', 'Tink', 'Wrenn'],
+        surnames: ['Beren', 'Daergel', 'Folkor', 'Garrick', 'Nackle', 'Murnig', 'Ningel', 'Raulnor', 'Scheppen', 'Turen'],
+      },
       traits: ['Darkvision (60 ft.)', 'Gnome Cunning'],
     },
     {
@@ -554,7 +584,12 @@ export function seedDatabase(server) {
       sourceBook: 'SRD 5.1',
       shortDescription: 'Charismatic wanderers bridging human ambition and elven grace.',
       raceNameDescription: 'Half-elves adopt either human or elven naming traditions, often blending both.',
-      names: ['Aeliana', 'Caelum', 'Dorian', 'Fiora', 'Kaelen', 'Lyra', 'Ronan', 'Sylvi', 'Theron', 'Valen'],
+      names: {
+        male: ['Caelum', 'Dorian', 'Evander', 'Gareth', 'Kaelen', 'Leander', 'Ronan', 'Soren', 'Theron', 'Valen'],
+        female: ['Aeliana', 'Calista', 'Elara', 'Fiora', 'Gwendolyn', 'Lyra', 'Mirabel', 'Seraphina', 'Sylvi', 'Ysolde'],
+        nonbinary: ['Arden', 'Briar', 'Cael', 'Elowen', 'Lark', 'Maren', 'Sable', 'Talen', 'Vesper', 'Zephyr'],
+        surnames: ['Briarwood', 'Dawnstrider', 'Fairwind', 'Galanodel', 'Greymane', 'Moonbrook', 'Oakenshield', 'Silverleaf', 'Starling', 'Windrunner'],
+      },
       traits: ['Darkvision (60 ft.)', 'Fey Ancestry', 'Skill Versatility (+2 skills, +1 to two abilities)'],
     },
     {
@@ -570,7 +605,12 @@ export function seedDatabase(server) {
       sourceBook: 'SRD 5.1',
       shortDescription: 'Fierce, resilient warriors who channel raw endurance and determination.',
       raceNameDescription: 'Half-orcs bear guttural orcish names or adopt local names from the communities they travel.',
-      names: ['Dench', 'Baggi', 'Feng', 'Gell', 'Holg', 'Myev', 'Neega', 'Ront', 'Shautha', 'Vola'],
+      names: {
+        male: ['Dench', 'Feng', 'Gell', 'Henk', 'Holg', 'Imsh', 'Keth', 'Ront', 'Shump', 'Thokk'],
+        female: ['Baggi', 'Emen', 'Engong', 'Kansif', 'Myev', 'Neega', 'Ovak', 'Ownka', 'Shautha', 'Vola'],
+        nonbinary: ['Ashk', 'Brak', 'Ghor', 'Krag', 'Morg', 'Rask', 'Skaal', 'Tusk', 'Vex', 'Zul'],
+        surnames: ['Ashfang', 'Bloodtusk', 'Cragborn', 'Duskwalker', 'Grimjaw', 'Ironhide', 'Redscar', 'Stonefist', 'Thunderbrow', 'Wolfbane'],
+      },
       traits: ['Darkvision (60 ft.)', 'Menacing', 'Relentless Endurance', 'Savage Attacks'],
     },
     {
@@ -586,7 +626,12 @@ export function seedDatabase(server) {
       sourceBook: 'SRD 5.1',
       shortDescription: 'Self-reliant heirs of an infernal bloodline marked by sharp wits and presence.',
       raceNameDescription: 'Many tieflings choose "virtue" names expressing an ideal or concept they strive to embody.',
-      names: ['Akmenos', 'Amnon', 'Creed', 'Damakos', 'Hope', 'Kallista', 'Mordai', 'Orianna', 'Reverence', 'Temerity'],
+      names: {
+        male: ['Akmenos', 'Amnon', 'Barakas', 'Damakos', 'Ekemon', 'Iados', 'Kairon', 'Leucis', 'Mordai', 'Therai'],
+        female: ['Akta', 'Anakis', 'Bryseis', 'Criella', 'Damaia', 'Ea', 'Kallista', 'Lerissa', 'Makaria', 'Orianna'],
+        nonbinary: ['Art', 'Carrion', 'Chant', 'Creed', 'Hope', 'Ideal', 'Poetry', 'Quest', 'Reverence', 'Temerity'],
+        surnames: ['Ashborne', 'Brimstone', 'Cinderveil', 'Duskhollow', 'Emberlyn', 'Gloomspire', 'Nightshade', 'Pyrebrand', 'Shadowmere', 'Vespera'],
+      },
       traits: ['Darkvision (60 ft.)', 'Hellish Resistance', 'Infernal Legacy'],
     },
   ];

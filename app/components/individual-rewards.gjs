@@ -15,72 +15,27 @@ import { rollFormat } from '../helpers/roll-format';
 export default class IndividualRewards extends Component {
   @service diceBag;
   @service router;
-  @service rulebook;
   @service session;
+  @service treasureRoller;
 
   @tracked cr = null;
   @tracked percentileRoll = null;
   @tracked rewards = null;
 
-  _rollsToTrack = [];
+  selectCR = (selectedCr) => {
+    const result = this.treasureRoller.rollIndividual(selectedCr);
+    if (!result) return;
 
-  getRuleForPercentileRoll(rules) {
-    const diceRoll = this.diceBag.rollDie('d100');
-    this._rollsToTrack.push(diceRoll);
-    this.percentileRoll = diceRoll.result;
-
-    const matched = rules.find(
-      (rule) => diceRoll.result >= rule.min && diceRoll.result <= rule.max
-    );
-    return matched ? matched.diceCalculations : [];
-  }
-
-  calculateReward(rules) {
-    this._rollsToTrack = [];
-    const diceCalculations = this.getRuleForPercentileRoll(rules);
-
-    const results = diceCalculations.map((calculation) => {
-      const { coinType, diceCount, dieType, multiplier } = calculation;
-      const rolled = this.diceBag.rollMultipleDice({
-        dieType,
-        count: diceCount,
-      });
-
-      rolled.rolls.forEach((r) => this._rollsToTrack.push(r));
-
-      return {
-        coinType,
-        dieType,
-        diceCount,
-        multiplier: multiplier || 1,
-        rolls: rolled.rolls,
-        total: rolled.total * (multiplier || 1),
-      };
-    });
-
-    this.rewards = results;
+    this.cr = String(result.cr);
+    this.percentileRoll = result.percentileRoll;
+    this.rewards = result.coinRewards;
 
     if (this.session.isAuthenticated) {
-      this._rollsToTrack.forEach((roll, idx) => {
+      result.rolls.forEach((roll, idx) => {
         roll.order = idx;
       });
-      this.diceBag.createRollEvent(
-        this._rollsToTrack,
-        this.router.currentRouteName
-      );
-      this._rollsToTrack = [];
+      this.diceBag.createRollEvent(result.rolls, this.router.currentRouteName);
     }
-  }
-
-  selectCR = (selectedCr) => {
-    const cr = Number.parseInt(String(selectedCr).replace(/[^0-9]/g, ''), 10);
-    if (Number.isNaN(cr)) return;
-
-    const ruleSet = this.rulebook.getRuleSetForCr('individual', cr);
-    if (!ruleSet) return;
-
-    this.cr = String(cr);
-    this.calculateReward(ruleSet.treasureRules || []);
   };
 
   <template>

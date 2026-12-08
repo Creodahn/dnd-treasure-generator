@@ -75,6 +75,13 @@ export default class ApplicationTemplate extends Component {
               🎲 Roll Dice
             </LinkTo>
             <LinkTo
+              @route="main.dungeon"
+              class="nav-link"
+              data-test-app-nav-link="dungeon"
+            >
+              🗺️ Dungeon Map
+            </LinkTo>
+            <LinkTo
               @route="main.reference.coin-conversions"
               class="nav-link"
               data-test-app-nav-link="reference"

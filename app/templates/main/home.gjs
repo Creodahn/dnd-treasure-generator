@@ -54,6 +54,16 @@ import {
         />
       </LinkTo>
 
+      <LinkTo @route="main.dungeon" class="feature-card-link" data-test-home-link="dungeon">
+        <Card
+          @variant="panel"
+          @interactive={{true}}
+          @icon="🗺️"
+          @title="Random Dungeon Generator"
+          @subtitle="Generate canvas dungeon layouts with themed chamber cards, doors, traps, and room keys."
+        />
+      </LinkTo>
+
       <LinkTo @route="main.reference.coin-conversions" class="feature-card-link" data-test-home-link="reference">
         <Card
           @variant="panel"

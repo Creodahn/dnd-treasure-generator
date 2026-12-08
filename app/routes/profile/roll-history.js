@@ -1,13 +1,10 @@
-import classic from 'ember-classic-decorator';
-import { inject as service } from '@ember/service';
 import Route from '@ember/routing/route';
+import { service } from '@ember/service';
 
-@classic
 export default class RollHistoryRoute extends Route {
-  @service
-  currentUser;
+  @service currentUser;
 
   model() {
-    return this.currentUser.load();
+    return this.currentUser.load({ force: true });
   }
 }

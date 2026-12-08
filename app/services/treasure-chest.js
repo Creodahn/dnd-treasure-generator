@@ -1,27 +1,26 @@
-import classic from 'ember-classic-decorator';
-import Service, { inject as service } from '@ember/service';
+import Service, { service } from '@ember/service';
+import { tracked } from '@glimmer/tracking';
 
-// retrieves and contains all the items that can be rolled for when calculating treasure rewards
-@classic
 export default class TreasureChestService extends Service {
-  @service
-  store;
+  @service store;
 
-  async _loadArt() {
-    return this.artObjects ? this.artObjects : await this.store.findAll('art-object');
-  }
-
-  async _loadGems() {
-    return this.gemstones ? this.gemstones : await this.store.findAll('gemstone');
-  }
-
-  async _loadMagicItems() {
-    return this.magicItems ? this.magicItems : await this.store.findAll('magic-item', { include: 'children,die,parent' });
-  }
+  @tracked artObjects = [];
+  @tracked gemstones = [];
+  @tracked magicItems = [];
+  _loaded = false;
 
   async load() {
-    this.set('artObjects', await this._loadArt());
-    this.set('gemstones', await this._loadGems());
-    this.set('magicItems', await this._loadMagicItems());
+    if (this._loaded) return;
+
+    const [artObjects, gemstones, magicItems] = await Promise.all([
+      this.store.findAll('art-object'),
+      this.store.findAll('gemstone'),
+      this.store.findAll('magic-item'),
+    ]);
+
+    this.artObjects = artObjects;
+    this.gemstones = gemstones;
+    this.magicItems = magicItems;
+    this._loaded = true;
   }
 }

@@ -1,13 +1,13 @@
-import classic from 'ember-classic-decorator';
 import Route from '@ember/routing/route';
+import { service } from '@ember/service';
 
-@classic
 export default class TreasureRoute extends Route {
-  beforeModel(transition) {
-    const retransitionTargets = ['main.treasure', 'main.treasure.index'];
+  @service router;
 
-    if(retransitionTargets.indexOf(transition.targetName) > -1) {
-      this.transitionTo('main.treasure.individual');
+  beforeModel(transition) {
+    const targets = ['main.treasure', 'main.treasure.index'];
+    if (targets.includes(transition.to?.name)) {
+      this.router.transitionTo('main.treasure.individual');
     }
   }
 }

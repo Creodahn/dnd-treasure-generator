@@ -1,28 +1,38 @@
-import classic from 'ember-classic-decorator';
-import { inject as service } from '@ember/service';
-// eslint-disable-next-line ember/no-mixins
-import ApplicationRouteMixin from 'ember-simple-auth/mixins/application-route-mixin';
 import Route from '@ember/routing/route';
+import { service } from '@ember/service';
+import { THEMES } from '@creodahn/core-ui-tokens';
 
-@classic
-export default class ApplicationRoute extends Route.extend(ApplicationRouteMixin) {
-  @service
-  currentUser;
+const THEME_STORAGE_KEY = 'dnd-treasure-theme';
 
-  routeAfterAuthentication = 'main';
+export default class ApplicationRoute extends Route {
+  @service currentUser;
+  @service diceBag;
+  @service router;
+  @service session;
+  @service theme;
 
-  @service
-  session;
-
-  afterModel(resolvedModel, transition) {
-    const retransitionTargets = ['application', 'index'];
-
-    if(retransitionTargets.indexOf(transition.targetName) > -1) {
-      this.transitionTo('main');
+  beforeModel(transition) {
+    let savedTheme = 'pen-and-paper';
+    try {
+      const stored = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (stored && THEMES.some((t) => t.id === stored)) {
+        savedTheme = stored;
+      }
+    } catch {
+      // Default to pen-and-paper
     }
+    this.theme.configure({ theme: savedTheme });
 
-    if(this.session.isAuthenticated) {
-      this.currentUser.load();
+    const retransitionTargets = ['application', 'index', 'main', 'main.index'];
+    if (retransitionTargets.includes(transition.to?.name)) {
+      this.router.transitionTo('main.home');
+    }
+  }
+
+  async model() {
+    await this.diceBag.ensureLoaded();
+    if (this.session.isAuthenticated) {
+      await this.currentUser.load();
     }
   }
 }

@@ -67,6 +67,16 @@ body {
   text-decoration: none;
 }
 
+.feature-card-button {
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
 .split-grid {
   display: grid;
   grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
@@ -187,39 +197,748 @@ body {
   padding-top: 4px;
 }
 
-/* Dice Tray */
-.dice-tray {
+/* ── Polyhedral Die Shapes (<DieShape />) ───────────────────── */
+.die-shape {
+  --die-size: 40px;
+  --die-color: var(--color-accent);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--die-size);
+  height: var(--die-size);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.die-shape-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  background: var(--die-color);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: calc(var(--die-size) * 0.34);
+  line-height: 1;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 45%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 24%), inset 0 -2px 0 rgb(0 0 0 / 24%);
+  transition: transform 0.14s ease, filter 0.14s ease;
 }
 
-.selected-dice-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+.die-shape.is-result .die-shape-inner {
+  font-size: calc(var(--die-size) * 0.44);
+}
+
+.die-shape-text {
+  position: relative;
+  z-index: 1;
+}
+
+/* Default polyhedral shapes & distinct die colors (Daggerboard-inspired) */
+.die-shape[data-sides="2"] {
+  --die-color: #64748b;
+}
+
+.die-shape[data-sides="2"] .die-shape-inner {
+  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 45%);
+}
+
+.die-shape[data-sides="3"] {
+  --die-color: #d97706;
+}
+
+.die-shape[data-sides="3"] .die-shape-inner {
+  clip-path: polygon(50% 8%, 94% 88%, 6% 88%);
+  padding-top: calc(var(--die-size) * 0.24);
+}
+
+.die-shape[data-sides="4"] {
+  --die-color: #e11d48;
+}
+
+.die-shape[data-sides="4"] .die-shape-inner {
+  clip-path: polygon(50% 5%, 4% 95%, 96% 95%);
+  padding-top: calc(var(--die-size) * 0.26);
+}
+
+.die-shape[data-sides="6"] {
+  --die-color: #ea580c;
+}
+
+.die-shape[data-sides="6"] .die-shape-inner {
+  border-radius: calc(var(--die-size) * 0.18);
+}
+
+.die-shape[data-sides="8"] {
+  --die-color: #ca8a04;
+}
+
+.die-shape[data-sides="8"] .die-shape-inner {
+  clip-path: polygon(50% 3%, 97% 50%, 50% 97%, 3% 50%);
+}
+
+.die-shape[data-sides="10"] {
+  --die-color: #16a34a;
+}
+
+.die-shape[data-sides="10"] .die-shape-inner {
+  clip-path: polygon(50% 3%, 96% 38%, 78% 96%, 22% 96%, 4% 38%);
+}
+
+.die-shape[data-sides="12"] {
+  --die-color: #0284c7;
+}
+
+.die-shape[data-sides="12"] .die-shape-inner {
+  clip-path: polygon(50% 2%, 95% 26%, 95% 74%, 50% 98%, 5% 74%, 5% 26%);
+}
+
+.die-shape[data-sides="20"] {
+  --die-color: #7c3aed;
+}
+
+.die-shape[data-sides="20"] .die-shape-inner {
+  clip-path: polygon(50% 2%, 96% 25%, 96% 75%, 50% 98%, 4% 75%, 4% 25%);
+}
+
+.die-shape[data-sides="100"] {
+  --die-color: #db2777;
+}
+
+.die-shape[data-sides="100"] .die-shape-inner {
+  border-radius: 50%;
+  font-size: calc(var(--die-size) * 0.28);
+}
+
+.die-shape[data-sides="100"].is-result .die-shape-inner {
+  font-size: calc(var(--die-size) * 0.36);
+}
+
+.die-shape[data-sides="custom"] {
+  --die-color: var(--color-accent);
+}
+
+.die-shape[data-sides="custom"] .die-shape-inner {
+  clip-path: polygon(30% 4%, 70% 4%, 96% 30%, 96% 70%, 70% 96%, 30% 96%, 4% 70%, 4% 30%);
+}
+
+/* 10-color palette for multi-dice cup rolls */
+.die-shape[data-color="0"] { --die-color: #2563eb; }
+.die-shape[data-color="1"] { --die-color: #dc2626; }
+.die-shape[data-color="2"] { --die-color: #16a34a; }
+.die-shape[data-color="3"] { --die-color: #9333ea; }
+.die-shape[data-color="4"] { --die-color: #ea580c; }
+.die-shape[data-color="5"] { --die-color: #0891b2; }
+.die-shape[data-color="6"] { --die-color: #db2777; }
+.die-shape[data-color="7"] { --die-color: #ca8a04; }
+.die-shape[data-color="8"] { --die-color: #4f46e5; }
+.die-shape[data-color="9"] { --die-color: #0d9488; }
+
+/* ── Global Dice Cup Floating Widget (<DiceCup />) ──────────── */
+.dice-cup-widget {
+  position: fixed;
+  top: 64px;
+  right: 20px;
+  z-index: var(--z-toolbar, 1100);
+  width: min(740px, calc(100vw - 24px));
+  max-height: calc(100vh - 84px);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-xl, 14px);
+  background: var(--color-bg-elevated, var(--color-bg-secondary));
+  border: 1px solid var(--color-surface-border);
+  box-shadow: var(--shadow-xl, 0 18px 44px rgb(0 0 0 / 38%));
+  backdrop-filter: blur(14px);
+  overflow: hidden;
+  animation: dice-cup-enter 0.16s ease-out;
+}
+
+@keyframes dice-cup-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dice-cup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--color-surface-border);
+  cursor: grab;
+  user-select: none;
+}
+
+.dice-cup-header:active {
+  cursor: grabbing;
+}
+
+.dice-cup-title-group {
+  display: flex;
+  align-items: center;
   gap: 10px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+  min-width: 0;
 }
 
-.selected-die-slot {
+.dice-cup-title-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.dice-cup-title {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+.dice-cup-subtitle {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--color-text-secondary);
+}
+
+.dice-cup-formula {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.dice-cup-close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.dice-cup-close-btn:hover {
+  background: var(--bg-hover);
+  color: var(--color-text-primary);
+  border-color: var(--color-surface-border);
+}
+
+.dice-cup-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 16px;
+  padding: 16px;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+@media (max-width: 720px) {
+  .dice-cup-widget {
+    right: 12px;
+    top: 58px;
+    width: calc(100vw - 24px);
+    max-height: calc(100vh - 70px);
+  }
+
+  .dice-cup-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left Column: Cup Drop Zone + Dice Bag + Custom Notation */
+.dice-cup-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.dice-cup-zone {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-height: 118px;
+  padding: 14px;
+  border-radius: var(--radius-lg, 10px);
+  border: 2px dashed var(--color-surface-border);
+  background: var(--bg-subtle);
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.dice-cup-zone.is-drag-over {
+  border-color: var(--color-accent);
+  background: var(--accent-tint);
+  box-shadow: 0 0 0 3px var(--color-accent-muted);
+}
+
+.dice-cup-zone.is-shaking {
+  animation: dice-cup-shake 0.3s ease-out;
+}
+
+@keyframes dice-cup-shake {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-4px) rotate(-1.2deg); }
+  45% { transform: translateX(4px) rotate(1.2deg); }
+  70% { transform: translateX(-2px) rotate(-0.6deg); }
+}
+
+.dice-cup-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 6px;
-  padding: 10px 8px;
+  text-align: center;
+  padding: 8px 4px;
+  color: var(--color-text-secondary);
+}
+
+.dice-cup-empty-icon {
+  font-size: 1.5rem;
+  opacity: 0.75;
+}
+
+.dice-cup-empty-text {
+  font-size: 0.84rem;
+}
+
+.dice-cup-pool {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cup-die-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+
+.cup-die-btn:hover {
+  transform: scale(1.1);
+}
+
+.cup-die-btn::after {
+  content: '×';
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--color-error, #ef4444);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+  pointer-events: none;
+}
+
+.cup-die-btn:hover::after,
+.cup-die-btn:focus-visible::after {
+  opacity: 1;
+}
+
+.dice-cup-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-surface-border);
+}
+
+.dice-cup-modifier {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-surface-border);
+  background: var(--color-bg-primary);
+  overflow: hidden;
+}
+
+.cup-mod-btn {
+  width: 26px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.cup-mod-btn:hover {
+  background: var(--bg-hover);
+  color: var(--color-text-primary);
+}
+
+.cup-mod-value {
+  min-width: 34px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  padding: 0 4px;
+}
+
+.dice-cup-action-buttons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Dice Bag Grid */
+.dice-bag-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dice-bag-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dice-bag-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.dice-bag-hint {
+  font-size: 0.74rem;
+  color: var(--color-text-tertiary, var(--color-text-secondary));
+}
+
+.dice-bag-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
   border-radius: var(--radius-md);
   background: var(--bg-subtle);
   border: 1px solid var(--color-surface-border);
 }
 
-.die-result-value {
+.dice-bag-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: grab;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+.dice-bag-btn:hover {
+  transform: scale(1.12);
+  filter: brightness(1.08);
+}
+
+.dice-bag-btn:active {
+  cursor: grabbing;
+  transform: scale(0.96);
+}
+
+/* Custom Notation Form */
+.dice-notation-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dice-notation-input {
+  flex: 1;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-surface-border);
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
   font-family: var(--font-mono);
-  font-size: 1.25rem;
+  font-size: 0.84rem;
+}
+
+.dice-notation-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent-muted);
+}
+
+.dice-notation-error {
+  margin: -6px 0 0;
+  font-size: 0.78rem;
+  color: var(--color-error, #ef4444);
+}
+
+/* Right Column: Roll History */
+.dice-cup-history {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding-left: 16px;
+  border-left: 1px solid var(--color-surface-border);
+}
+
+@media (max-width: 720px) {
+  .dice-cup-history {
+    padding-left: 0;
+    padding-top: 14px;
+    border-left: none;
+    border-top: 1px solid var(--color-surface-border);
+  }
+}
+
+.dice-history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dice-history-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dice-history-title {
+  font-size: 0.78rem;
   font-weight: 700;
-  color: var(--color-accent);
-  min-height: 1.5rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.dice-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.dice-history-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--color-surface-border);
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.dice-history-item.is-latest {
+  background: var(--accent-tint);
+  border-color: var(--color-accent-border);
+  animation: dice-result-pop 0.22s ease-out;
+}
+
+@keyframes dice-result-pop {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dice-history-dice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.dice-history-op {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.dice-history-mod {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  margin-left: 2px;
+}
+
+.dice-history-time {
+  font-size: 0.72rem;
+  color: var(--color-text-tertiary, var(--color-text-secondary));
+  white-space: nowrap;
+}
+
+.dice-history-total {
+  position: relative;
+  min-width: 2.2rem;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-text-primary);
+}
+
+.dice-history-total.is-crit {
+  color: var(--color-success, #10b981);
+  text-shadow: 0 0 10px var(--color-success-muted, rgb(16 185 129 / 40%));
+}
+
+.dice-history-total.is-crit::before {
+  content: '✦';
+  position: absolute;
+  top: -6px;
+  left: -4px;
+  font-size: 0.7rem;
+  color: #f59e0b;
+}
+
+.dice-history-total.is-fumble {
+  color: var(--color-error, #ef4444);
+  text-shadow: 0 0 10px var(--color-error-muted, rgb(239 68 68 / 40%));
+}
+
+.dice-history-item.is-latest .dice-history-total.is-fumble {
+  animation: dice-fumble-shake 0.45s ease-out;
+}
+
+@keyframes dice-fumble-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-3px); }
+  40%, 80% { transform: translateX(3px); }
+}
+
+.dice-history-delete {
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  flex-shrink: 0;
+  transition: opacity 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+
+.dice-history-item:hover .dice-history-delete,
+.dice-history-delete:focus-visible {
+  opacity: 1;
+}
+
+.dice-history-delete:hover {
+  background: var(--color-error, #ef4444);
+  color: #ffffff;
+}
+
+.dice-history-empty {
+  flex: 1;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.dice-history-empty-icon {
+  font-size: 2rem;
+  opacity: 0.35;
+}
+
+/* Floating Drag Ghost */
+.dice-drag-ghost {
+  position: fixed;
+  z-index: var(--z-tooltip, 99999);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  opacity: 0.92;
+  filter: drop-shadow(0 6px 12px rgb(0 0 0 / 35%));
+}
+
+/* Profile Roll Breakdown */
+.roll-breakdown-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.roll-breakdown-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--color-surface-border);
+}
+
+.roll-breakdown-label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
 }
 
 /* Ledger Table (Coin Conversions) */

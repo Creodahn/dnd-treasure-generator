@@ -9,11 +9,13 @@ import {
   Navbar,
   ToastRegion,
 } from '@creodahn/ember-core-ui';
+import DiceCup from 'dnd-treasure-generator/components/dice-cup';
 
 const THEME_STORAGE_KEY = 'dnd-treasure-theme';
 
 export default class ApplicationTemplate extends Component {
   @service currentUser;
+  @service diceBag;
   @service router;
   @service session;
   @service theme;
@@ -24,6 +26,10 @@ export default class ApplicationTemplate extends Component {
       THEMES.find((t) => t.id === 'pen-and-paper') ??
       THEMES[0]
     );
+  }
+
+  get diceCupCount() {
+    return this.diceBag.cupDice.length;
   }
 
   cycleTheme = () => {
@@ -68,13 +74,6 @@ export default class ApplicationTemplate extends Component {
               💰 Generate Treasure
             </LinkTo>
             <LinkTo
-              @route="main.dice-roll"
-              class="nav-link"
-              data-test-app-nav-link="dice-roll"
-            >
-              🎲 Roll Dice
-            </LinkTo>
-            <LinkTo
               @route="main.dungeon"
               class="nav-link"
               data-test-app-nav-link="dungeon"
@@ -100,6 +99,17 @@ export default class ApplicationTemplate extends Component {
           </:nav>
 
           <:actions>
+            <Button
+              @variant={{if this.diceBag.isCupOpen "primary" "secondary"}}
+              @size="sm"
+              aria-expanded={{if this.diceBag.isCupOpen "true" "false"}}
+              aria-haspopup="dialog"
+              data-test-dice-cup-toggle
+              {{on "click" this.diceBag.toggleCup}}
+            >
+              🎲 Dice Cup{{#if this.diceCupCount}} ({{this.diceCupCount}}){{/if}}
+            </Button>
+
             <Button
               @variant="secondary"
               @size="sm"
@@ -143,6 +153,7 @@ export default class ApplicationTemplate extends Component {
       </:main>
     </AppShell>
 
+    <DiceCup />
     <ToastRegion />
   </template>
 }

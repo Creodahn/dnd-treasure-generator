@@ -13,7 +13,6 @@ Router.map(function () {
       this.route('individual');
       this.route('hoard');
     });
-    this.route('dice-roll');
     this.route('dungeon');
     this.route('reference', function () {
       this.route('coin-conversions');

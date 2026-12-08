@@ -1,5 +1,6 @@
 import Component from '@glimmer/component';
-import { Badge, Card, FlexColumn, StatBox } from '@creodahn/ember-core-ui';
+import { Card, FlexColumn, StatBox } from '@creodahn/ember-core-ui';
+import DieShape from 'dnd-treasure-generator/components/die-shape';
 import { formatDate } from 'dnd-treasure-generator/helpers/format-date';
 
 export default class RollHistoryEventTemplate extends Component {
@@ -23,11 +24,16 @@ export default class RollHistoryEventTemplate extends Component {
       data-test-roll-event-detail
     >
       <FlexColumn @gap="14px">
-        <ul class="selected-dice-grid">
-          {{#each this.dieRolls as |item|}}
-            <li class="selected-die-slot">
-              <Badge @variant="accent">{{item.die.name}}</Badge>
-              <div class="die-result-value">{{item.result}}</div>
+        <ul class="roll-breakdown-list">
+          {{#each this.dieRolls as |item index|}}
+            <li class="roll-breakdown-slot">
+              <DieShape
+                @sides={{item.die.name}}
+                @result={{item.result}}
+                @colorIndex={{index}}
+                @size="42px"
+              />
+              <span class="roll-breakdown-label">{{item.die.name}}</span>
             </li>
           {{/each}}
         </ul>

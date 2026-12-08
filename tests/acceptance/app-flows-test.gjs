@@ -38,16 +38,20 @@ module('Acceptance | D&D Treasure Ledger', function (hooks) {
     await click('[data-test-cr-preset="7"]');
     assert.dom('[data-test-hoard-rewards-list] li').exists();
 
-    // Polyhedral Dice Tray
-    await click('[data-test-app-nav-link="dice-roll"]');
-    assert.strictEqual(currentRouteName(), 'main.dice-roll');
+    // Dice Cup Overlay Widget (opens right over current route without navigating away)
+    assert.dom('[data-test-dice-cup-widget]').doesNotExist();
+    await click('[data-test-dice-cup-toggle]');
+    assert.strictEqual(currentRouteName(), 'main.treasure.hoard');
+    assert.dom('[data-test-dice-cup-widget]').exists();
     assert.dom('[data-test-empty-dice]').exists();
     await click('[data-test-add-die="d20"]');
     await click('[data-test-add-die="d6"]');
     await click('[data-test-roll-dice]');
-    assert.dom('[data-test-roll-total]').exists();
+    assert.dom('[data-test-roll-total="latest"]').exists();
     await click('[data-test-reset-dice]');
     assert.dom('[data-test-empty-dice]').exists();
+    await click('[data-test-dice-cup-close]');
+    assert.dom('[data-test-dice-cup-widget]').doesNotExist();
 
     // Reference / Coin Conversions
     await click('[data-test-app-nav-link="reference"]');
@@ -68,10 +72,11 @@ module('Acceptance | D&D Treasure Ledger', function (hooks) {
     assert.strictEqual(currentRouteName(), 'main.home');
     assert.dom('[data-test-app-nav-link="profile"]').exists();
 
-    // Roll dice while signed in so Mirage records a new roll event
-    await click('[data-test-app-nav-link="dice-roll"]');
+    // Roll dice via the Dice Cup widget while signed in so Mirage records a new roll event
+    await click('[data-test-dice-cup-toggle]');
     await click('[data-test-add-die="d20"]');
     await click('[data-test-roll-dice]');
+    await click('[data-test-dice-cup-close]');
 
     // Visit Profile & Roll History
     await click('[data-test-app-nav-link="profile"]');

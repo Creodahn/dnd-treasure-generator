@@ -6,6 +6,7 @@ const THEME_STORAGE_KEY = 'dnd-treasure-theme';
 
 export default class ApplicationRoute extends Route {
   @service currentUser;
+  @service diceBag;
   @service router;
   @service session;
   @service theme;
@@ -29,6 +30,7 @@ export default class ApplicationRoute extends Route {
   }
 
   async model() {
+    await this.diceBag.ensureLoaded();
     if (this.session.isAuthenticated) {
       await this.currentUser.load();
     }
